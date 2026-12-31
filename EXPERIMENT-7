@@ -1,0 +1,24 @@
+
+def vacuum_cleaner(position):
+    rooms = {'Left': 'Dirty', 'Right': 'Dirty'}
+
+    print("\nStarting Position:", position)
+
+    while 'Dirty' in rooms.values():
+        print("Current Position:", position)
+
+        if rooms[position] == 'Dirty':
+            print("Sucking", position, "room")
+            rooms[position] = 'Clean'
+
+        else:
+            if position == 'Left':
+                position = 'Right'
+            else:
+                position = 'Left'
+
+    print("Final Room Status:", rooms)
+    print("Both rooms are clean")
+
+vacuum_cleaner('Left')
+vacuum_cleaner('Right')
