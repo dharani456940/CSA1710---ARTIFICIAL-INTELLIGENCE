@@ -1,0 +1,32 @@
+
+def vacuum_agent():
+    rooms = {
+        'A': 'Dirty',
+        'B': 'Dirty'
+    }
+
+    position = 'A'
+
+    while True:
+        print("\nAgent is in room:", position)
+
+        if rooms[position] == 'Dirty':
+            print("Action: SUCK")
+            rooms[position] = 'Clean'
+
+        elif position == 'A':
+            print("Action: Move Right")
+            position = 'B'
+
+        elif position == 'B':
+            print("Action: Move Left")
+            position = 'A'
+
+        print("Room Status:", rooms)
+
+        if all(status == 'Clean'
+               for status in rooms.values()):
+            print("\nBoth rooms are clean.")
+            break
+
+vacuum_agent()
